@@ -1,0 +1,17 @@
+{
+  "name": "Car Wash Service Register",
+  "short_name": "Car Wash",
+  "description": "Save car wash records and print them as a PDF.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f0f6f3",
+  "theme_color": "#123b3a",
+  "icons": [
+    {
+      "src": "car-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

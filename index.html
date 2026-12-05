@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123b3a">
+  <meta name="description" content="A simple mobile car wash service register with picture attachments and PDF printing.">
+  <link rel="icon" href="car-icon.svg" type="image/svg+xml">
+  <title>Car Wash Service Register</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="screen-only app-header">
+      <p class="eyebrow">MOBILE SERVICE REGISTER</p>
+      <h1>Car Wash</h1>
+      <p class="subtitle">Record each car and print a service report.</p>
+    </header>
+
+    <section class="screen-only form-card" aria-labelledby="form-title">
+      <h2 id="form-title">Add a car</h2>
+      <label for="brand">Car brand</label>
+      <input id="brand" type="text" maxlength="60" placeholder="e.g. Maruti Suzuki" autocomplete="off">
+
+      <label for="registration">Registration number</label>
+      <input id="registration" type="text" maxlength="20" placeholder="e.g. KA 38 AB 1234" autocomplete="off" autocapitalize="characters">
+
+      <label for="photo">Picture</label>
+      <input id="photo" type="file" accept="image/*">
+      <p class="hint">Choose any picture from your phone or take one with the camera.</p>
+
+      <div class="photo-area" id="photo-area" hidden>
+        <img id="photo-preview" alt="Selected picture preview">
+      </div>
+      <p id="status" class="status" role="status" aria-live="polite">Choose a picture to add to this record.</p>
+
+      <button id="save-button" class="primary-button" type="button" disabled>Save car record</button>
+      <button id="print-button" class="secondary-button" type="button">Print / Save PDF</button>
+      <p class="privacy-note">Pictures are kept in this browser on this phone and are not uploaded.</p>
+    </section>
+
+    <section class="report" aria-labelledby="report-title">
+      <div class="report-heading">
+        <div>
+          <p class="eyebrow">SERVICE RECORDS</p>
+          <h2 id="report-title">Car Wash Report</h2>
+        </div>
+        <p id="record-count" class="record-count">0 cars</p>
+      </div>
+      <p id="empty-state" class="empty-state">No car records yet. Add a car above to get started.</p>
+      <div class="table-wrap">
+        <table id="records-table" hidden>
+          <thead>
+            <tr>
+              <th scope="col">Sl. No.</th>
+              <th scope="col">Car brand</th>
+              <th scope="col">Registration Number</th>
+              <th scope="col">Picture</th>
+              <th scope="col">Date and time</th>
+            </tr>
+          </thead>
+          <tbody id="records-body"></tbody>
+        </table>
+      </div>
+      <p class="print-footer">Car Wash Service Register</p>
+    </section>
+    <footer class="screen-only app-footer">Records stay in this browser on this phone.</footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
